@@ -1,0 +1,27 @@
+#import utils depuis package tools
+import tools.utils
+#import les fonction moyenne ,est_admis depuis le module utils dans le package tools
+from tools.utils import moyenne, est_admis  
+
+notes = [12, 9, 15, 8, 17, 13, 19, 10]
+prix = 100
+# Utilisation via import complet
+rapport = tools.utils.formater_rapport(notes)
+print(rapport)
+
+# Utilisation via import ciblé
+m = moyenne(notes)
+print(f"Moyenne calculée (from import) : {m:.2f}")
+
+# Constante globale
+prix_ttc = tools.utils.prix_ttc(prix)
+print(f"Prix TTC pour {prix} € HT (taux {tools.utils.TAUX_TVA*100:.0f}%) : {prix_ttc:.2f} €")
+
+# Exemple de test d'admission
+note_test = 11
+print(f"Admis ? {est_admis(note_test)}")
+if __name__ == "__main__":
+    print("Exécution depuis app.py")
+if __name__ == "__main__":
+    print("Tests rapides de utils.py")
+    print(moyenne([10, 12, 14]))    
